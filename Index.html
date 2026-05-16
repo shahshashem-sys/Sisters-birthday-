@@ -1,0 +1,174 @@
+
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birthday Quiz 🤍</title>
+
+<style>
+body{
+    margin:0;
+    padding:0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to bottom,#ffd6e7,#fff4f8);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    text-align:center;
+    overflow:hidden;
+}
+
+.container{
+    background:white;
+    width:90%;
+    max-width:600px;
+    padding:40px 25px;
+    border-radius:30px;
+    box-shadow:0 0 25px rgba(0,0,0,0.1);
+}
+
+h1{
+    color:#ff4f8b;
+    margin-bottom:15px;
+}
+
+#question{
+    font-size:28px;
+    color:#444;
+    margin:30px 0;
+}
+
+button{
+    display:block;
+    width:100%;
+    margin:12px 0;
+    padding:15px;
+    border:none;
+    border-radius:18px;
+    font-size:18px;
+    cursor:pointer;
+    background:#ff7aa8;
+    color:white;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.03);
+}
+
+#result{
+    font-size:22px;
+    margin-top:20px;
+    color:#ff4f8b;
+}
+
+.final{
+    animation:pop 1s ease;
+}
+
+@keyframes pop{
+    from{
+        transform:scale(0.7);
+        opacity:0;
+    }
+    to{
+        transform:scale(1);
+        opacity:1;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h1>Birthday Quiz 🎂</h1>
+
+<img src="6828C48D-DECC-4357-A0BC-E9B3D1332813.jpeg" style="width:220px;border-radius:25px;margin:20px 0;box-shadow:0 0 20px rgba(0,0,0,0.15);">
+
+<div id="quiz">
+    <div id="question"></div>
+    <div id="answers"></div>
+    <div id="result"></div>
+</div>
+
+</div>
+
+<script>
+const questions = [
+{
+    question: "مين أكتر حد بيحبك؟ 🤨",
+    answers: ["أنا", "القطة", "الشارع كله"],
+    correct: "أنا"
+},
+{
+    question: "مين أحسن أخت في الدنيا؟",
+    answers: ["انتي", "انتي برضو", "أكيد انتي"],
+    correct: "انتي"
+},
+{
+    question: "لازم تاخديني ناكل سوشي امتى؟ 😡",
+    answers: ["بكرا", "دلوقتي", "أي وقت"],
+    correct: "دلوقتي"
+},
+{
+    question: "جاهزة للمفاجأة الأخيرة؟ 🎁",
+    answers: ["أكيد", "يوووه", "لا"],
+    correct: "أكيد"
+}
+];
+
+let currentQuestion = 0;
+
+const questionEl = document.getElementById("question");
+const answersEl = document.getElementById("answers");
+const resultEl = document.getElementById("result");
+
+function showQuestion(){
+    resultEl.innerHTML = "";
+
+    const q = questions[currentQuestion];
+    questionEl.innerHTML = q.question;
+    answersEl.innerHTML = "";
+
+    q.answers.forEach(answer => {
+        const btn = document.createElement("button");
+        btn.innerText = answer;
+
+        btn.onclick = () => {
+            if(answer === q.correct){
+                currentQuestion++;
+
+                if(currentQuestion < questions.length){
+                    showQuestion();
+                }else{
+                    showFinalMessage();
+                }
+            }else{
+                resultEl.innerHTML = "غلط 😭 جربي تاني";
+            }
+        };
+
+        answersEl.appendChild(btn);
+    });
+}
+
+function showFinalMessage(){
+    document.getElementById("quiz").innerHTML = `
+    <div class="final">
+        <h1>Happy Birthday 🤍</h1>
+        <p style="font-size:24px;color:#555;line-height:1.8;">
+        كل سنة وانتي أجمل وأحن أخت في الدنيا 🎂<br><br>
+        بحبك جدًا ومهما أقول مش هيوصف قد اي وجودك مهم بالنسبالي 🤍
+        </p>
+    </div>
+    `;
+}
+
+showQuestion();
+</script>
+
+</body>
+</html>
